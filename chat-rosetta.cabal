@@ -1,0 +1,43 @@
+cabal-version:      3.8
+name:               chat-rosetta
+version:            0.1.0.0
+build-type:         Simple
+
+common common-settings
+  default-language: GHC2024
+  ghc-options: -Wall -O2
+
+library
+  import: common-settings
+  hs-source-dirs: src
+  exposed-modules:
+    ChatRosetta.Types
+    ChatRosetta.AIStudio
+    ChatRosetta.OpenWebUI
+  build-depends:
+    base >=4.20 && <5,
+    aeson >=2.2,
+    bytestring,
+    text,
+    vector,
+    containers,
+    unordered-containers,
+    time,
+    uuid,
+    uuid-types
+
+executable chat-rosetta
+  import: common-settings
+  hs-source-dirs: app
+  main-is: Main.hs
+  build-depends:
+    base >=4.20 && <5,
+    aeson >=2.2,
+    bytestring,
+    text,
+    uuid,
+    uuid-types,
+    optparse-applicative,
+    directory,
+    filepath,
+    chat-rosetta
